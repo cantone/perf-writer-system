@@ -1,0 +1,10 @@
+-- Performance Reflection Jira Query (Active Work Only)
+-- Excludes stale assignments - only includes issues with activity during period
+-- Replace START_DATE and END_DATE with your period bounds (YYYY-MM-DD)
+
+(
+  status CHANGED BY currentUser() DURING ("START_DATE","END_DATE")
+  OR (reporter = currentUser() AND created >= "START_DATE" AND created <= "END_DATE")
+  OR (worklogAuthor = currentUser() AND worklogDate >= "START_DATE" AND worklogDate <= "END_DATE")
+  OR (assignee = currentUser() AND updated >= "START_DATE" AND updated <= "END_DATE")
+) ORDER BY updated DESC

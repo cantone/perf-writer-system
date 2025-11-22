@@ -1,0 +1,115 @@
+# /perf-writer Configuration Template
+# Copy this file to .perf-writer-config.yaml and customize for your reflection
+# Created: 2025-11-21
+# Version: 1.0
+
+# Review Period
+period:
+  label: "Q3-Q4 FY26"  # Display name (e.g., "Q1-Q2 FY26", "FY26 Annual")
+  label_short: "q3q4fy26"  # Lowercase, no spaces (used in filenames)
+  start_date: "2026-02-01"  # YYYY-MM-DD
+  end_date: "2026-07-31"  # YYYY-MM-DD
+  fiscal_year: "FY26"
+  review_type: "bi-annual"  # Options: "quarterly", "bi-annual", "annual"
+
+# User Information
+user:
+  name: "Carl Antone"
+  role: "Software Engineering Technical Leader"
+  product: "XDR Automate"
+  organization: "Cisco Security"
+  email: "caantone@cisco.com"  # Optional
+
+# Framework
+framework:
+  name: "Q2FY26 Cisco Performance Review"  # Or Q4FY26, Annual, etc.
+  file: "00-ref-q2fy26-framework.md"  # Path to framework document
+  sections: 4  # Number of required sections
+  guiding_principles_file: "00-ref-cisco-guiding-principles.md"
+  requirements:
+    - "Connect to Guiding Principles"
+    - "Include metrics where possible"
+    - "At least one AI-related development action"
+
+# Baseline (Previous Period)
+baseline:
+  previous_period: "Q1-Q2 FY26"  # What period are we comparing to?
+  reflection_file: "00-corpus-q1q2fy26-reference.md"  # Path to previous corpus
+  talent_assessment: "Q2FY26"  # Last formal assessment period
+  exists: true  # Set to false if this is your first reflection
+
+# Data Sources
+jira:
+  cloud_id: "2ac23635-6dab-44e7-a31c-b40727296e72"  # Your Atlassian cloud ID
+  site_url: "https://cisco-sbg.atlassian.net"  # Your Jira site
+  project: "XDR"  # Your primary project key
+  use_mcp: true  # Use Atlassian MCP for queries
+  query_template: "active-work-filter"  # or "all-activity"
+  max_results: 100  # Maximum issues to return
+
+# Output Paths (relative to workspace root or absolute)
+paths:
+  working_directory: "./docs/performance-reflections/q3q4fy26/"
+  queries: "corpus/queries/"
+  results: "corpus/results/"
+  analysis: "corpus/analysis/"
+  deliverables: "./"
+  backups: "backups/"
+
+# Feature Flags
+features:
+  auto_execute_jira_query: true  # Auto-execute JQL vs. save for manual
+  auto_classify_issues: true  # AI classification vs. manual
+  interactive_refinement: true  # Q&A format for section building
+  create_backup: true  # Create backup before file operations
+  generate_undo_script: true  # Create rollback script
+  use_git_mv: true  # Use 'git mv' instead of 'mv' for renames
+  verbose_output: false  # Detailed logging
+
+# Classification Categories (customize for your domain)
+categories:
+  - name: "AI Integration & Intelligent Assistance"
+    keywords: ["AI", "LLM", "intelligent", "recommendation", "auto-discovery"]
+  - name: "Workflow Capability & Data Operations"
+    keywords: ["workflow", "data", "parse", "array", "JSON"]
+  - name: "Platform Transparency & User Understanding"
+    keywords: ["visibility", "transparency", "clarity", "help", "tooltip"]
+  - name: "Usability & Polish"
+    keywords: ["UI", "UX", "usability", "navigation", "filter", "icon"]
+
+# Portfolio Balance Thresholds
+portfolio:
+  major_features_target: 0.40  # 40%
+  enhancements_target: 0.35  # 35%
+  improvements_target: 0.25  # 25%
+
+# Guiding Principles (Cisco-specific, customize for your org)
+guiding_principles:
+  - name: "Think Really Big"
+    keywords: ["innovation", "creative", "risk", "breakthrough", "challenge"]
+  - name: "Play to Win"
+    keywords: ["accountability", "delivery", "communication", "mentorship", "coachability"]
+  - name: "Drive Durable Growth"
+    keywords: ["customer", "outcomes", "partnership", "efficiency", "strategic"]
+
+# Session Management
+session:
+  created: "2025-11-21"  # Auto-populated on init
+  current_phase: 0  # 0 = not started, 1-10 = in progress, 11 = complete
+  status: "not-started"  # Options: not-started, in-progress, complete
+  last_updated: null  # Auto-updated
+
+# Tracking
+tracking:
+  total_issues: 0  # Populated after Phase 1
+  completion_rate: 0.0  # Populated after Phase 2
+  framework_score: 0  # Populated after Phase 7
+  final_framework_score: 0  # Populated after Phase 8
+
+# Advanced Options
+advanced:
+  semantic_analysis: true  # Use AI for issue categorization
+  quote_mining: false  # Future: Auto-extract quotes from email/Slack
+  continuous_mode: false  # Future: Monthly mini-reflections
+  multi_user: false  # Future: Team reflection support
+
